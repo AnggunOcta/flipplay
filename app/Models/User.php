@@ -29,4 +29,12 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    // Relasi: satu user bisa mengoleksi banyak media
+    public function media()
+    {
+        return $this->belongsToMany(Media::class)->withTimestamps();
+    }
+
 }
+
