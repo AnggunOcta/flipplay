@@ -13,6 +13,7 @@ class Media extends Model
         'genre',
         'release_year',
         'description',
+        'thumbnail_path',
     ];
 
     // Relasi: satu media bisa dimiliki banyak user

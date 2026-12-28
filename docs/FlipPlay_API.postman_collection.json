@@ -1,0 +1,414 @@
+{
+  "info": {
+    "name": "FlipPlay REST API (Modul 1-6)",
+    "_postman_id": "a7f14b60-2d93-4e11-8e56-flipplay-mod6",
+    "description": "Postman Collection lengkap untuk pengujian FlipPlay REST API (Auth JWT + token_version, /api/me, Media Publik, Creator Studio dengan Upload FormData, Alias Modul 4 terlindungi, dan Koleksi Pengguna).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "user_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "media_id",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth",
+      "item": [
+        {
+          "name": "Register User Baru",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Demo Mahasiswa\",\n  \"email\": \"mahasiswa@flipplay.com\",\n  \"password\": \"Password123!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User Demo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const res = pm.response.json();",
+                  "  if (res.access_token) {",
+                  "    pm.collectionVariables.set('token', res.access_token);",
+                  "  }",
+                  "  if (res.user && res.user.id) {",
+                  "    pm.collectionVariables.set('user_id', String(res.user.id));",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@flipplay.com\",\n  \"password\": \"User1234!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Login Creator Demo",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const res = pm.response.json();",
+                  "  if (res.access_token) {",
+                  "    pm.collectionVariables.set('token', res.access_token);",
+                  "  }",
+                  "  if (res.user && res.user.id) {",
+                  "    pm.collectionVariables.set('user_id', String(res.user.id));",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"creator@flipplay.com\",\n  \"password\": \"Creator123!\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User (/api/me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/me",
+              "host": ["{{base_url}}"],
+              "path": ["me"]
+            }
+          }
+        },
+        {
+          "name": "Get Current User (/api/auth/me)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/me",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "me"]
+            }
+          }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Media Publik",
+      "item": [
+        {
+          "name": "List Media (Search, Type & Pagination)",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/media?page=1",
+              "host": ["{{base_url}}"],
+              "path": ["media"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "type", "value": "movie", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detail Media",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/media/{{media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["media", "{{media_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Creator Studio (Role: creator)",
+      "item": [
+        {
+          "name": "Create Media + Upload Thumbnail (FormData)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const res = pm.response.json();",
+                  "  if (res.data && res.data.id) {",
+                  "    pm.collectionVariables.set('media_id', String(res.data.id));",
+                  "  }",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "title", "value": "Interstellar", "type": "text" },
+                { "key": "type", "value": "movie", "type": "text" },
+                { "key": "genre", "value": "Sci-Fi", "type": "text" },
+                { "key": "release_year", "value": "2014", "type": "text" },
+                { "key": "description", "value": "Misi penjelajahan ruang angkasa untuk menyelamatkan umat manusia.", "type": "text" },
+                { "key": "thumbnail", "type": "file", "src": "" }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/creator/media",
+              "host": ["{{base_url}}"],
+              "path": ["creator", "media"]
+            }
+          }
+        },
+        {
+          "name": "Update Media + Thumbnail (POST _method=PATCH)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "_method", "value": "PATCH", "type": "text" },
+                { "key": "title", "value": "Interstellar (Director Cut)", "type": "text" },
+                { "key": "type", "value": "movie", "type": "text" },
+                { "key": "genre", "value": "Sci-Fi", "type": "text" },
+                { "key": "release_year", "value": "2014", "type": "text" },
+                { "key": "description", "value": "Versi remaster film eksplorasi antariksa.", "type": "text" },
+                { "key": "thumbnail", "type": "file", "src": "", "disabled": true }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/creator/media/{{media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["creator", "media", "{{media_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Delete Media",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/creator/media/{{media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["creator", "media", "{{media_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Alias Modul 4: Create Media (POST /api/media)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Suzume Alias\",\n  \"type\": \"movie\",\n  \"genre\": \"Anime Fantasy\",\n  \"release_year\": 2022,\n  \"description\": \"Contoh alias endpoint Modul 4 dengan Bearer creator.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/media",
+              "host": ["{{base_url}}"],
+              "path": ["media"]
+            }
+          }
+        },
+        {
+          "name": "Alias Modul 4: Update Media (PATCH /api/media/{id})",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Suzume Alias Updated\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/media/{{media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["media", "{{media_id}}"]
+            }
+          }
+        },
+        {
+          "name": "Alias Modul 4: Delete Media (DELETE /api/media/{id})",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/media/{{media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["media", "{{media_id}}"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. User Collection (Owner Only)",
+      "item": [
+        {
+          "name": "Get User Collection",
+          "request": {
+            "method": "GET",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/collection",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "collection"]
+            }
+          }
+        },
+        {
+          "name": "Add Media to Collection",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"media_id\": {{media_id}}\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/collection",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "collection"]
+            }
+          }
+        },
+        {
+          "name": "Remove Media from Collection",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              { "key": "Accept", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "url": {
+              "raw": "{{base_url}}/users/{{user_id}}/collection/{{media_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["users", "{{user_id}}", "collection", "{{media_id}}"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

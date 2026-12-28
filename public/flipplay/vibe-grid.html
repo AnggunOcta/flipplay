@@ -6,18 +6,21 @@
   <title>The Vibe Grid - FlipPlay</title>
   <link href="./output.css" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="script.js" defer></script>
+  <script type="module" src="script.js"></script>
 </head>
 
 <body class="bg-gray-100 text-gray-800">
 
-  <!-- NAVBAR (Terhubung ke halaman ) -->
+  <!-- NAVBAR -->
   <header class="bg-blue-600 text-white px-6 py-4 shadow">
-    <nav class="flex justify-between items-center max-w-6xl mx-auto">
-      <h1 class="text-2xl font-bold">FlipPlay</h1>
-      <ul class="flex gap-4">
+    <nav class="flex flex-wrap justify-between items-center gap-3 max-w-6xl mx-auto">
+      <h1 class="text-2xl font-bold"><a href="index.html">FlipPlay</a></h1>
+      <ul class="flex flex-wrap items-center gap-3 sm:gap-4 text-sm sm:text-base">
         <li><a href="index.html" class="hover:underline">Home</a></li>
         <li><a href="vibe-grid.html" class="underline font-bold">jelajahi</a></li>
+        <li><a href="vibe-grid.html?view=collection" id="nav-koleksi-link" class="hidden hover:underline font-semibold">Koleksi Saya</a></li>
+        <li><a href="creator.html" id="creator-studio-menu" class="hidden bg-blue-700 text-white px-3 py-1 rounded font-semibold hover:bg-blue-800">Creator Studio</a></li>
+        <li id="nav-auth-area" class="flex flex-wrap items-center gap-2"></li>
       </ul>
     </nav>
   </header>
@@ -30,7 +33,17 @@
       Temukan tayangan anime favorit berdasarkan judul atau suasana hatimu.
     </p>
 
-    <!-- Kotak Pencarian (Unified Search) & Filter (Aura-Based Discovery) -->
+    <!-- Tab Katalog & Koleksi Saya -->
+    <div class="flex flex-wrap justify-center gap-3 mb-6">
+      <button type="button" id="tab-catalog" class="bg-blue-600 text-white px-4 py-2 rounded text-sm font-semibold">
+        Semua Katalog
+      </button>
+      <button type="button" id="tab-collection" class="bg-gray-200 text-gray-800 px-4 py-2 rounded text-sm font-semibold hover:bg-gray-300">
+        Koleksi Saya
+      </button>
+    </div>
+
+    <!-- Kotak Pencarian (Unified Search) & Filter (Aura-Based Discovery + Tipe) -->
     <div class="bg-white p-6 rounded shadow mb-8">
       <!-- 1. Unified Search (Event 'input') -->
       <input 
@@ -41,18 +54,40 @@
       >
 
       <!-- 2. Aura-Based Discovery (Event 'click') -->
-      <div class="flex flex-wrap justify-center gap-3">
-        <button data-aura="All" class="aura-btn bg-blue-600 text-white px-4 py-2 rounded text-sm font-semibold">
+      <div class="flex flex-wrap justify-center gap-3 mb-3">
+        <button type="button" data-aura="All" class="aura-btn bg-blue-600 text-white px-4 py-2 rounded text-sm font-semibold">
           Semua Aura
         </button>
-        <button data-aura="High Energy" class="aura-btn bg-gray-200 text-gray-800 px-4 py-2 rounded text-sm font-semibold hover:bg-gray-300">
+        <button type="button" data-aura="High Energy" class="aura-btn bg-gray-200 text-gray-800 px-4 py-2 rounded text-sm font-semibold hover:bg-gray-300">
           High Energy
         </button>
-        <button data-aura="Melancholy" class="aura-btn bg-gray-200 text-gray-800 px-4 py-2 rounded text-sm font-semibold hover:bg-gray-300">
+        <button type="button" data-aura="Melancholy" class="aura-btn bg-gray-200 text-gray-800 px-4 py-2 rounded text-sm font-semibold hover:bg-gray-300">
           Melancholy
         </button>
-        <button data-aura="Binge Mode" class="aura-btn bg-gray-200 text-gray-800 px-4 py-2 rounded text-sm font-semibold hover:bg-gray-300">
+        <button type="button" data-aura="Binge Mode" class="aura-btn bg-gray-200 text-gray-800 px-4 py-2 rounded text-sm font-semibold hover:bg-gray-300">
           Binge Mode
+        </button>
+      </div>
+
+      <!-- 3. Filter Tipe Media -->
+      <div class="flex flex-wrap justify-center gap-2 pt-3 border-t border-gray-200">
+        <button type="button" data-type="" class="type-btn bg-blue-600 text-white px-3 py-1 rounded text-xs font-semibold">
+          Semua Tipe
+        </button>
+        <button type="button" data-type="movie" class="type-btn bg-gray-200 text-gray-800 px-3 py-1 rounded text-xs font-semibold hover:bg-gray-300">
+          Movie
+        </button>
+        <button type="button" data-type="series" class="type-btn bg-gray-200 text-gray-800 px-3 py-1 rounded text-xs font-semibold hover:bg-gray-300">
+          Series
+        </button>
+        <button type="button" data-type="music" class="type-btn bg-gray-200 text-gray-800 px-3 py-1 rounded text-xs font-semibold hover:bg-gray-300">
+          Music
+        </button>
+        <button type="button" data-type="novel" class="type-btn bg-gray-200 text-gray-800 px-3 py-1 rounded text-xs font-semibold hover:bg-gray-300">
+          Novel
+        </button>
+        <button type="button" data-type="komik" class="type-btn bg-gray-200 text-gray-800 px-3 py-1 rounded text-xs font-semibold hover:bg-gray-300">
+          Komik
         </button>
       </div>
     </div>
@@ -64,6 +99,25 @@
     <!-- Container Grid Card Media -->
     <div id="vibe-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"></div>
   </main>
+
+  <!-- Modal Detail Media Lokal -->
+  <div id="detail-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded shadow max-w-lg w-full p-6 max-h-[90vh] overflow-y-auto">
+      <div class="flex justify-between items-start gap-4 mb-4">
+        <h3 id="modal-title" class="text-xl font-bold text-blue-600">Detail Media</h3>
+        <button type="button" id="close-modal-btn" class="text-gray-500 hover:text-gray-800 font-bold text-lg px-2">✕</button>
+      </div>
+      <div id="modal-cover-wrap"></div>
+      <div id="modal-meta" class="flex flex-wrap items-center gap-2 text-xs text-gray-600 mb-3"></div>
+      <p id="modal-desc" class="text-sm text-gray-700 mb-4"></p>
+      <div id="modal-file-url" class="mb-4"></div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-gray-200">
+        <button type="button" id="modal-collection-btn" class="bg-blue-600 text-white px-4 py-2 rounded text-sm font-semibold hover:bg-blue-700 disabled:opacity-50">
+          + Simpan ke Koleksi
+        </button>
+      </div>
+    </div>
+  </div>
 
   <footer class="bg-gray-800 text-white text-center py-6 text-sm mt-12">
     <p>Copyright 2026 FlipPlay. All rights reserved.</p>

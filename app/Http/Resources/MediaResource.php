@@ -18,6 +18,9 @@ class MediaResource extends JsonResource
             'description' => $this->description,
             // Hanya tampil jika Controller memanggil ->load('users')
             'collected_by' => UserResource::collection($this->whenLoaded('users')),
+            'thumbnail_url' => $this->thumbnail_path
+                ? url('/storage/'.ltrim($this->thumbnail_path, '/'))
+                : null,
         ];
     }
 }
