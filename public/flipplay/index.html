@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FlipPlay - Hiburan Digital Modern</title>
+  <link href="./output.css" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 text-gray-800">
+
+  <!-- 1. NAVBAR -->
+  <header class="bg-blue-600 text-white px-6 py-4 shadow">
+    <nav class="flex justify-between items-center max-w-6xl mx-auto">
+      <h1 class="text-2xl font-bold">FlipPlay</h1>
+      <ul class="flex gap-4">
+        <li><a href="#hero" class="hover:underline">Home</a></li>
+        <li><a href="#layanan" class="hover:underline">Layanan</a></li>
+        <li><a href="#kontak" class="hover:underline">Kontak</a></li>
+        <!-- Link untuk pindah ke halaman Demo Modul 2 -->
+        <li><a href="vibe-grid.html" class="bg-white text-blue-600 px-3 py-1 rounded font-bold hover:bg-gray-200">ayo jelajahi</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 2. HERO SECTION -->
+    <section id="hero" class="text-center py-16 px-6 bg-white border-b">
+      <div class="max-w-2xl mx-auto">
+        <h2 class="text-4xl font-bold mb-4 text-blue-600">
+          Platform Hiburan Digital FlipPlay
+        </h2>
+        <p class="text-gray-600 mb-6">
+          Nikmati layanan streaming anime dan drama favorit sekaligus membaca manga dan light novel dalam satu platform terpadu.
+        </p>
+        <a href="vibe-grid.html" class="bg-blue-600 text-white px-4 py-2 rounded inline-block hover:bg-blue-700">
+          Ayo jelajahi Sekarang
+        </a>
+      </div>
+    </section>
+
+    <!-- 3. CONTENT SECTION (Katalog Layanan) -->
+    <section id="layanan" class="py-12 px-6 max-w-6xl mx-auto">
+      <h2 class="text-2xl font-bold text-center mb-2">Katalog Layanan</h2>
+      <p class="text-gray-600 text-center mb-8">Pilihan hiburan terbaik yang tersedia di FlipPlay</p>
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <article class="bg-white p-4 rounded shadow">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7H-nwoHk9KRw7w1Egvi5iVMa1OAloqVxm0cY895Y8yg&s=10" alt="Streaming Anime" class="w-full h-40 object-cover rounded mb-4">
+          <h3 class="text-xl font-bold mb-2">Streaming Anime</h3>
+          <p class="text-gray-600 text-sm">Tonton episode anime populer terbaru lengkap dengan subtitle bahasa Indonesia dan kualitas HD.</p>
+        </article>
+
+        <article class="bg-white p-4 rounded shadow">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRD3TyDKyr8rsVlYbxSfydjaSsCfFrrezQfjtEBgEvGA&s=10" alt="Drama Asia" class="w-full h-40 object-cover rounded mb-4">
+          <h3 class="text-xl font-bold mb-2">Drama Asia</h3>
+          <p class="text-gray-600 text-sm">Koleksi serial drama Korea dan Asia terlengkap dengan cerita seru setiap minggunya.</p>
+        </article>
+
+        <article class="bg-white p-4 rounded shadow">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTIZl3sdnLaJUG7EKcaJD7sDJWgVMRIs6WJHD0CNmRwpQ&s=10" alt="Baca Manga" class="w-full h-40 object-cover rounded mb-4">
+          <h3 class="text-xl font-bold mb-2">Baca Manga</h3>
+          <p class="text-gray-600 text-sm">Akses ribuan chapter komik dan manga kesayangan dengan navigasi baca yang mudah dan responsif.</p>
+        </article>
+
+        <article class="bg-white p-4 rounded shadow">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_THWlYOoKCi0y1kwhSp7QyqVNu_kNfcOtZA6ZH8rSow&s=10" alt="Light Novel" class="w-full h-40 object-cover rounded mb-4">
+          <h3 class="text-xl font-bold mb-2">Light Novel</h3>
+          <p class="text-gray-600 text-sm">Daftar cerita novel digital menarik yang nyaman dibaca langsung dari layar ponsel Anda.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. CONTACT FORM (Dengan Validasi Codelab 1) -->
+    <section id="kontak" class="py-12 px-6 border-t">
+      <form id="user-form" class="bg-white p-6 rounded shadow max-w-md mx-auto">
+        <h2 class="text-xl font-bold text-center mb-4">Daftar Akses Awal</h2>
+        
+        <p id="message" class="text-center mb-4 text-sm font-semibold"></p>
+        
+        <input id="name-input" type="text" placeholder="Nama Lengkap" class="border border-gray-300 p-2 w-full mb-4 rounded">
+        <input id="email-input" type="email" placeholder="Email Aktif" class="border border-gray-300 p-2 w-full mb-4 rounded">
+        <textarea placeholder="Pesan atau Saran..." class="border border-gray-300 p-2 w-full mb-4 rounded" rows="3"></textarea>
+        
+        <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded w-full hover:bg-blue-700">
+          Kirim Pendaftaran
+        </button>
+      </form>
+    </section>
+  </main>
+
+  <!-- 5. FOOTER -->
+  <footer class="bg-gray-800 text-white text-center py-6 text-sm">
+    <p>Copyright 2026 FlipPlay. All rights reserved.</p>
+  </footer>
+
+  <!-- Script Validasi Form sederhana untuk Codelab 1 (Sesuai Gambar 6.3 di Modul) -->
+  <script>
+    const form = document.querySelector("#user-form");
+    const nameInput = document.querySelector("#name-input");
+    const emailInput = document.querySelector("#email-input");
+    const message = document.querySelector("#message");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      if (nameInput.value.trim() === "" || emailInput.value.trim() === "") {
+        message.textContent = "Nama dan Email wajib diisi";
+        message.className = "text-center mb-4 text-sm font-semibold text-red-600";
+        return;
+      }
+
+      message.textContent = "Data berhasil disimpan";
+      message.className = "text-center mb-4 text-sm font-semibold text-green-600";
+    });
+  </script>
+</body>
+</html>
