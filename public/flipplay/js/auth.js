@@ -214,10 +214,10 @@ export function renderNavigation() {
         const safeRole = escapeHtml((role || user.role || 'user').toUpperCase());
 
         authNavEl.innerHTML = `
-            <span class="bg-blue-700 text-white px-2.5 py-1 rounded text-xs font-semibold">
+            <span class="bg-blue-700 text-white px-2.5 py-1 rounded text-xs font-semibold max-w-full truncate">
                 ${safeName} (${safeRole})
             </span>
-            <button type="button" id="logout-btn" class="border border-white text-white px-3 py-1 rounded text-sm font-semibold hover:bg-blue-700 disabled:opacity-50">
+            <button type="button" id="logout-btn" class="border border-white text-white px-3 py-1 rounded text-sm font-semibold hover:bg-blue-700 disabled:opacity-50 flex-shrink-0">
                 Keluar
             </button>
         `;

@@ -228,16 +228,16 @@ function initCreatorStudio() {
                     : `<div class="w-16 h-20 bg-gray-100 border border-gray-200 rounded flex items-center justify-center text-xs text-gray-500 text-center flex-shrink-0">No Cover</div>`;
 
                 const fileLinkHtml = thumbUrl
-                    ? `<a class="text-xs text-blue-600 hover:underline font-semibold" href="${escapeHtml(thumbUrl)}" target="_blank" rel="noopener noreferrer">Buka URL Cover ↗</a>`
+                    ? `<a class="text-xs text-blue-600 hover:underline font-semibold break-all inline-block" href="${escapeHtml(thumbUrl)}" target="_blank" rel="noopener noreferrer">Buka URL Cover ↗</a>`
                     : `<span class="text-xs text-gray-500">Belum ada cover</span>`;
 
                 return `
-                    <article class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border border-gray-200 rounded bg-white">
-                        <div class="flex items-start gap-3 min-w-0">
+                    <article class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 border border-gray-200 rounded bg-white min-w-0">
+                        <div class="flex items-start gap-3 min-w-0 flex-1">
                             ${thumbHtml}
-                            <div class="min-w-0">
+                            <div class="min-w-0 flex-1">
                                 <h3 class="font-bold text-gray-800 truncate">${safeTitle}</h3>
-                                <p class="text-xs text-gray-600 mb-1">${safeType.toUpperCase()} • ${safeGenre} • ${safeYear}</p>
+                                <p class="text-xs text-gray-600 mb-1 break-words">${safeType.toUpperCase()} • ${safeGenre} • ${safeYear}</p>
                                 ${fileLinkHtml}
                             </div>
                         </div>

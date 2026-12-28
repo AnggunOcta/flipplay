@@ -1,4 +1,4 @@
-import { apiFetch, clearSessionStorage } from './api.js';
+import { apiFetch } from './api.js';
 import { getToken, renderNavigation, verifySession } from './auth.js';
 import { mapLaravelMedia, renderMediaCards } from './cards.js';
 
@@ -6,7 +6,7 @@ const gridEl = document.getElementById('home-media-grid');
 const loadingEl = document.getElementById('home-loading-message');
 const errorEl = document.getElementById('home-error-message');
 
-async function loadLatestCatalog() {
+async function loadLatestCatalog(preserveMessage = '') {
     if (!gridEl) {
         return;
     }
@@ -15,7 +15,7 @@ async function loadLatestCatalog() {
         loadingEl.textContent = 'Memuat konten terbaru...';
     }
     if (errorEl) {
-        errorEl.textContent = '';
+        errorEl.textContent = preserveMessage;
     }
 
     try {
@@ -29,7 +29,9 @@ async function loadLatestCatalog() {
         });
     } catch (error) {
         if (errorEl) {
-            errorEl.textContent = `Gagal memuat katalog terbaru: ${error.message}`;
+            errorEl.textContent = preserveMessage
+                ? `${preserveMessage} Gagal memuat katalog terbaru: ${error.message}`
+                : `Gagal memuat katalog terbaru: ${error.message}`;
         }
     } finally {
         if (loadingEl) {
@@ -39,30 +41,59 @@ async function loadLatestCatalog() {
 }
 
 async function syncHomeAuth() {
-    renderNavigation();
-
     if (!getToken()) {
-        return;
+        renderNavigation();
+        return { ok: true, notice: '' };
     }
 
     try {
-        await verifySession({ redirectOn401: false });
-    } catch (error) {
-        if (error.status === 401) {
-            clearSessionStorage();
+        const user = await verifySession({ redirectOn401: true });
+        if (!user) {
             renderNavigation();
         }
+        return { ok: true, notice: '' };
+    } catch (error) {
+        if (error.status === 401) {
+            return { ok: false, notice: '' };
+        }
+
+        renderNavigation();
+
+        if (error.status === 0) {
+            return {
+                ok: true,
+                notice: 'Tidak dapat terhubung ke server untuk memverifikasi sesi. Menampilkan katalog publik jika tersedia.',
+            };
+        }
+
+        if (error.status === 403) {
+            return {
+                ok: true,
+                notice: 'Verifikasi sesi ditolak (403). Anda tetap dapat melihat katalog publik.',
+            };
+        }
+
+        return {
+            ok: true,
+            notice: 'Server sedang mengalami gangguan saat memverifikasi sesi. Menampilkan katalog publik.',
+        };
     }
 }
 
 async function refreshHome() {
-    await syncHomeAuth();
-    await loadLatestCatalog();
+    const authResult = await syncHomeAuth();
+    if (!authResult.ok) {
+        return;
+    }
+
+    await loadLatestCatalog(authResult.notice);
 }
 
-// Tangani navigasi Back / BFCache agar data terbaru dari Creator Studio langsung tampil
-window.addEventListener('pageshow', () => {
-    refreshHome();
+// Jalankan ulang hanya saat navigasi Back/Forward dari BFCache agar tidak terjadi pemanggilan awal ganda
+window.addEventListener('pageshow', (event) => {
+    if (event.persisted) {
+        refreshHome();
+    }
 });
 
 refreshHome();

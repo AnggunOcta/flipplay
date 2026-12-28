@@ -115,15 +115,15 @@ export function renderMediaCards(container, list, options = {}) {
                     : '';
 
             return `
-                <article class="bg-white p-4 rounded shadow flex flex-col justify-between border border-gray-200">
-                    <div>
+                <article class="bg-white p-4 rounded shadow flex flex-col justify-between border border-gray-200 min-w-0">
+                    <div class="min-w-0">
                         <img
                             src="${safeImageUrl}"
                             alt="${safeTitle}"
                             class="w-full h-52 object-cover rounded mb-4"
                             onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
                         >
-                        <div class="flex gap-2 mb-2">
+                        <div class="flex flex-wrap gap-2 mb-2">
                             <span class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">
                                 ${safeAura}
                             </span>
@@ -131,7 +131,7 @@ export function renderMediaCards(container, list, options = {}) {
                                 ${safeType}
                             </span>
                         </div>
-                        <h3 class="text-lg font-bold mb-1">${safeTitle}</h3>
+                        <h3 class="text-lg font-bold mb-1 break-words">${safeTitle}</h3>
                     </div>
                     <div>
                         <div class="mt-2 pt-2 border-t text-gray-600 text-sm flex justify-between">
