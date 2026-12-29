@@ -67,7 +67,7 @@ export async function apiFetch(endpoint, options = {}) {
             throw err;
         }
         const networkError = new Error(
-            'Tidak dapat terhubung ke server API. Pastikan server Laravel sedang berjalan.'
+            'Tidak dapat terhubung ke server API. Pastikan server backend Laravel berjalan dan konfigurasi CORS sudah benar.'
         );
         networkError.status = 0;
         throw networkError;

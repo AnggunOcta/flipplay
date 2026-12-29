@@ -1,6 +1,6 @@
 # Dokumentasi REST API FlipPlay (Modul 4–6)
 
-- **Base URL (Satu Server)**: `/api` (atau `http://127.0.0.1:8000/api` untuk Postman / klien eksternal)
+- **Base URL (Lokal)**: `http://127.0.0.1:8000/api` (dikonfigurasi terpusat di `Frontend-Flipplay/config.js` dan untuk Postman)
 - **Format Respons**: JSON (`Accept: application/json`)
 - **Autentikasi**: JWT Bearer Token pada header `Authorization: Bearer <access_token>`
 
